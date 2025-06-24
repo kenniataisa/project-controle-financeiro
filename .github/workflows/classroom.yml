@@ -1,19 +1,16 @@
 # Nome do Workflow
 name: Autograding Tests
-
 # Gatilhos que iniciam o workflow
 on:
   - push
   - pull_request
   - workflow_dispatch
   - repository_dispatch
-
 # Permissões para o GITHUB_TOKEN
 permissions:
   checks: write
   actions: read
   contents: read
-
 # Definição dos jobs
 jobs:
   run-validate:
@@ -27,7 +24,6 @@ jobs:
       # 1. Faz o checkout do código para o runner
       - name: Checkout code
         uses: actions/checkout@v4
-
       # 2. Testa o código com um script Node.js
       - name: Validate files and code
         uses: classroom-resources/autograding-io-grader@v1
@@ -38,7 +34,6 @@ jobs:
           expected-output: "✅ Teste 2/3: Next.js está listado em package.json."
           comparison-method: contains
           max-score: 100
-
       # 3. Verifica a existência de um arquivo de configuração
       - name: Check for required files
         uses: classroom-resources/autograding-io-grader@v1
@@ -50,15 +45,11 @@ jobs:
           comparison-method: contains
           timeout: 10
           max-score: 100
-
       # 4. Gera o relatório de pontuação com base nos resultados dos passos anteriores
       - name: Autograding Reporter
         uses: classroom-resources/autograding-grading-reporter@v1
         env:
           CHECK-FILES_RESULTS: "${{ steps.check-files.outputs.result }}"
           VALIDATE-FILES_RESULTS: "${{ steps.validate-files.outputs.result }}"
-        
         with:
-         runners: |
-          ubuntu-latest
-          windows-latest
+          runners: ubuntu-latest,windows-latest
