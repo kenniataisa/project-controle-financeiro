@@ -59,4 +59,4 @@ jobs:
           VALIDATE-FILES_RESULTS: "${{ steps.validate-files.outputs.result }}"
         
         with:
-         runners: ubuntu-latest, windows-latest
+         runners: "ubuntu-latest, windows-latest"
