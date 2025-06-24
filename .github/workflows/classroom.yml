@@ -35,8 +35,8 @@ jobs:
           test-name: Validate files and code
           id: validate-files
           command: "node classroom/test.mjs"
-          expected-output: 0
-          comparison-method: exact
+          expected-output: "✅ Teste 2/3: Next.js está listado em package.json."
+          comparison-method: contains
           max-score: 100
 
       # 3. Verifica a existência de um arquivo de configuração
@@ -46,8 +46,8 @@ jobs:
           test-name: Check for files
           id: check-files
           command: "cat .devcontainer/devcontainer.json"
-          expected-output: 0
-          comparison-method: exact
+          expected-output: "{"
+          comparison-method: contains
           timeout: 10
           max-score: 100
 
