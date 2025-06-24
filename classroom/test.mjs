@@ -1,6 +1,8 @@
 import fs from "fs";
 import { execSync } from "child_process";
 
+let passed = 0;
+let total = 3;
 
 try {
     let found = false;
