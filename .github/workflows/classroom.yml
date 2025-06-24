@@ -36,10 +36,10 @@ jobs:
                   timeout: 10
                   max-score: 100
             - name: Autograding Reporter
-              uses: classroom-resources/autograding-grading-reporter@v1
-              # https://github.com/classroom-resources/autograding-grading-reporter
-              env:
-                  CHECK-FILES_RESULTS: "${{ steps.check-files }}"
-                  VALIDATE-FILES_RESULTS: "${{ steps.validate-files}}"
-              with:
-                  runners: check-files, validate-files
+            uses: classroom-resources/autograding-grading-reporter@v1
+            env:
+                CHECK-FILES_RESULTS: "${{ steps.check-files.outputs.result }}"
+                VALIDATE-FILES_RESULTS: "${{ steps.validate-files.outputs.result }}"
+            with:
+                runners: "ubuntu-latest,windows-latest"
+
