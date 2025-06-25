@@ -1,55 +1,55 @@
-# Nome do Workflow
+# Nome do WorkflowMore actions
 name: Autograding Tests
 # Gatilhos que iniciam o workflow
 on:
-  - push
-  - pull_request
-  - workflow_dispatch
-  - repository_dispatch
+    - push
+    - pull_request
+    - workflow_dispatch
+    #repository_dispatch
 # Permissões para o GITHUB_TOKEN
 permissions:
-  checks: write
-  actions: read
-  contents: read
+    checks: write
+    actions: read
+    contents: read
 # Definição dos jobs
 jobs:
-  run-validate:
-    # Máquina virtual onde o job será executado
-    runs-on: ubuntu-latest
-    # Impede a execução do workflow pelo bot do GitHub Classroom para evitar loops
-    if: github.actor != 'github-classroom[bot]'
-    
-    # Passos executados pelo job
-    steps:
-      # 1. Faz o checkout do código para o runner
-      - name: Checkout code
-        uses: actions/checkout@v4
-      # 2. Testa o código com um script Node.js
-      - name: Validate files and code
-        uses: classroom-resources/autograding-io-grader@v1
-        with:
-          test-name: Validate files and code
-          id: validate-files
-          command: "node classroom/test.mjs"
-          expected-output: "✅ Teste 2/3: Next.js está listado em package.json."
-          comparison-method: contains
-          max-score: 100
-      # 3. Verifica a existência de um arquivo de configuração
-      - name: Check for required files
-        uses: classroom-resources/autograding-io-grader@v1
-        with:
-          test-name: Check for files
-          id: check-files
-          command: "cat .devcontainer/devcontainer.json"
-          expected-output: "{"
-          comparison-method: contains
-          timeout: 10
-          max-score: 100
-      # 4. Gera o relatório de pontuação com base nos resultados dos passos anteriores
-      - name: Autograding Reporter
-        uses: classroom-resources/autograding-grading-reporter@v1
-        env:
-          CHECK-FILES_RESULTS: "${{ steps.check-files.outputs.result }}"
-          VALIDATE-FILES_RESULTS: "${{ steps.validate-files.outputs.result }}"
-        with:
-          runners: "check-files,validate-files"
+    run-validate:
+        # Máquina virtual onde o job será executado
+        runs-on: ubuntu-latest
+        # Impede a execução do workflow pelo bot do GitHub Classroom para evitar loops
+        if: github.actor != 'github-classroom[bot]'
+
+        # Passos executados pelo job
+        steps:
+            # 1. Faz o checkout do código para o runner
+            - name: Checkout code
+              uses: actions/checkout@v4
+            # 2. Testa o código com um script Node.js
+            - name: Validate files and code
+              id: validate-files
+              uses: classroom-resources/autograding-io-grader@v1
+              with:
+                  test-name: Validate files and code
+                  command: "node classroom/test.mjs"
+                  expected-output: "✅ Teste 2/3: Next.js está listado em package.json."
+                  comparison-method: contains
+                  max-score: 100
+            # 3. Verifica a existência de um arquivo de configuração
+            - name: Check for required files
+              id: check-files
+              uses: classroom-resources/autograding-io-grader@v1
+              with:
+                  test-name: Check for files
+                  command: "cat .devcontainer/devcontainer.json"
+                  expected-output: "{"
+                  comparison-method: contains
+                  timeout: 10
+                  max-score: 100
+            # 4. Gera o relatório de pontuação com base nos resultados dos passos anteriores
+            - name: Autograding Reporter
+              uses: classroom-resources/autograding-grading-reporter@v1
+              env:
+                  CHECK-FILES_RESULTS: "${{ steps.check-files.outputs.result }}"
+                  VALIDATE-FILES_RESULTS: "${{ steps.validate-files.outputs.result }}"
+              with:
+                  runners: check-files,validate-files
