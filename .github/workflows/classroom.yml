@@ -52,5 +52,4 @@ jobs:
           CHECK-FILES_RESULTS: "${{ steps.check-files.outputs.result }}"
           VALIDATE-FILES_RESULTS: "${{ steps.validate-files.outputs.result }}"
         with:
-          runners: ubuntu-latest,windows-latest
-          # check-files,validate-files
+          runners: check-files,validate-files
