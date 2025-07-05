@@ -79,14 +79,14 @@ export default function Ajuda() {
           sx={{ display: "flex", flexDirection: "column", gap: 3, mt: 2 }}
         >
           <TextField
-            label="Fulano Junior"
+            label="Nome completo"
             name="nome"
             fullWidth
           
           />
 
           <TextField
-            label="fulanojunior@gmail.com"
+            label="Email"
             name="email"
             type="email"
             fullWidth
