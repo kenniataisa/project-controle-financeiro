@@ -31,8 +31,8 @@ const despesasPorCategoria: { nome: string; percentual: number; valor: string; c
 export default function RelatoriosPage() {
   const [anchorElPeriodo, setAnchorElPeriodo] = React.useState<null | HTMLElement>(null);
   const [anchorElCategoria, setAnchorElCategoria] = React.useState<null | HTMLElement>(null);
-  const [periodo, setPeriodo] = React.useState('Mês atual');
-  const [categoria, setCategoria] = React.useState('Todas as categorias');
+  const [periodo, setPeriodo] = React.useState<string>('Mês atual');
+  const [categoria, setCategoria] = React.useState<string>('Todas as categorias');
 
   const handleClickPeriodo = (event: React.MouseEvent<HTMLButtonElement>) => {
     setAnchorElPeriodo(event.currentTarget);
@@ -71,10 +71,10 @@ export default function RelatoriosPage() {
           open={Boolean(anchorElPeriodo)}
           onClose={handleClosePeriodo}
         >
-          <MenuItem onClick={handleClosePeriodo}>Mês Atual</MenuItem>
-          <MenuItem onClick={handleClosePeriodo}>Mês Anterior</MenuItem>
-          <MenuItem onClick={handleClosePeriodo}>Último Trimestre</MenuItem>
-          <MenuItem onClick={handleClosePeriodo}>Ano Atual</MenuItem>
+          <MenuItem onClick={() => { setPeriodo('Mês Atual'); handleClosePeriodo(); }}>Mês Atual</MenuItem>
+          <MenuItem onClick={() => { setPeriodo('Mês Anterior'); handleClosePeriodo(); }}>Mês Anterior</MenuItem>
+          <MenuItem onClick={() => { setPeriodo('Último Trimestre'); handleClosePeriodo(); }}>Último Trimestre</MenuItem>
+          <MenuItem onClick={() => { setPeriodo('Ano Atual'); handleClosePeriodo(); }}>Ano Atual</MenuItem>
         </Menu>
 
         <Button
@@ -92,10 +92,10 @@ export default function RelatoriosPage() {
           open={Boolean(anchorElCategoria)}
           onClose={handleCloseCategoria}
         >
-          <MenuItem onClick={handleCloseCategoria}>Todas as Categorias</MenuItem>
-          <MenuItem onClick={handleCloseCategoria}>Alimentação</MenuItem>
-          <MenuItem onClick={handleCloseCategoria}>Transporte</MenuItem>
-          <MenuItem onClick={handleCloseCategoria}>Contas</MenuItem>
+          <MenuItem onClick={() => { setCategoria('Todas as Categorias'); handleCloseCategoria(); }}>Todas as Categorias</MenuItem>
+          <MenuItem onClick={() => { setCategoria('Alimentação'); handleCloseCategoria(); }}>Alimentação</MenuItem>
+          <MenuItem onClick={() => { setCategoria('Transporte'); handleCloseCategoria(); }}>Transporte</MenuItem>
+          <MenuItem onClick={() => { setCategoria('Contas'); handleCloseCategoria(); }}>Contas</MenuItem>
         </Menu>
 
         <Box sx={{ ml: 'auto' }}>
