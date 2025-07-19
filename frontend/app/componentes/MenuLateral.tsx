@@ -1,8 +1,16 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+
 import Drawer from '@mui/material/Drawer';
+import List from '@mui/material/List';
+import ListItemButton from '@mui/material/ListItemButton';
+import ListItemIcon from '@mui/material/ListItemIcon';
+import ListItemText from '@mui/material/ListItemText';
 import Box from '@mui/material/Box';
+
 import AssessmentIcon from '@mui/icons-material/Assessment';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import InsertChartIcon from '@mui/icons-material/InsertChart';
@@ -38,15 +46,45 @@ export default function MenuLateral({
   onMouseEnter,
   onMouseLeave,
 }: MenuLateralProps) {
+const rotaAtual = usePathname();
+
   return (
     <Drawer
       variant="permanent"
       anchor="left"
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
-    >
+    >
       <Box sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
-        {}
+        <List>
+          {itensPrincipaisDoMenu.map((item) => (
+            <ListItemButton
+              key={item.texto}
+              component={Link}
+              href={item.rota}
+              selected={rotaAtual === item.rota}
+            >
+              <ListItemIcon>{item.icone}</ListItemIcon>
+              <ListItemText primary={item.texto} />
+            </ListItemButton>
+          ))}
+        </List>
+
+        <Box sx={{ flexGrow: 1 }} />
+
+        <List>
+          {itensSecundariosDoMenu.map((item) => (
+            <ListItemButton
+              key={item.texto}
+              component={Link}
+              href={item.rota}
+              selected={rotaAtual === item.rota}
+            >
+              <ListItemIcon>{item.icone}</ListItemIcon>
+              <ListItemText primary={item.texto} />
+            </ListItemButton>
+          ))}
+        </List>
       </Box>
     </Drawer>
   );
