@@ -10,6 +10,9 @@ import ListItemButton from '@mui/material/ListItemButton';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
 import Box from '@mui/material/Box';
+import Typography from '@mui/material/Typography';
+import Divider from '@mui/material/Divider';
+import Avatar from '@mui/material/Avatar';
 
 import AssessmentIcon from '@mui/icons-material/Assessment';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
@@ -56,6 +59,14 @@ const rotaAtual = usePathname();
       onMouseLeave={onMouseLeave}
     >
       <Box sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
+         <Box sx={{ p: 2, textAlign: 'center', height: '96px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <Typography variant="h5" component="h1" fontWeight="bold">
+                Organiza+
+            </Typography>
+        </Box>
+
+        <Divider />
+
         <List>
           {itensPrincipaisDoMenu.map((item) => (
             <ListItemButton
@@ -85,6 +96,17 @@ const rotaAtual = usePathname();
             </ListItemButton>
           ))}
         </List>
+
+        <Divider />
+
+        <Box sx={{ p: 2, 
+            display: 'flex', alignItems: 'center' }}>
+            <Avatar sx={{ mr: 2 }}>P</Avatar>
+            <Box>
+                <Typography variant="body1" fontWeight="bold">Pedro</Typography>
+                <Typography variant="body2">pedrojunior@email.com</Typography>
+            </Box>
+        </Box>
       </Box>
     </Drawer>
   );
