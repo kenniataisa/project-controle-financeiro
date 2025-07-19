@@ -57,6 +57,14 @@ const rotaAtual = usePathname();
       anchor="left"
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
+    sx={{
+        '& .MuiDrawer-paper': {
+          boxSizing: 'border-box',
+          backgroundColor: '#121212',
+          color: '#e0e0e0',
+          borderRight: '1px solid #2d2d2d',
+        },
+      }}
     >
       <Box sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
          <Box sx={{ p: 2, textAlign: 'center', height: '96px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -64,8 +72,7 @@ const rotaAtual = usePathname();
                 Organiza+
             </Typography>
         </Box>
-
-        <Divider />
+         <Divider sx={{ bgcolor: 'grey.800' }}
 
         <List>
           {itensPrincipaisDoMenu.map((item) => (
@@ -74,6 +81,16 @@ const rotaAtual = usePathname();
               component={Link}
               href={item.rota}
               selected={rotaAtual === item.rota}
+                sx={{
+                    margin: '4px 8px',
+                    borderRadius: '8px',
+                    '&.Mui-selected': {
+                      backgroundColor: '#ab47bc',
+                      color: 'white',
+                      '&:hover': { backgroundColor: '#9a3faf' },
+                    },
+                    '&:hover': { backgroundColor: 'rgba(255, 255, 255, 0.08)' },
+                  }}
             >
               <ListItemIcon>{item.icone}</ListItemIcon>
               <ListItemText primary={item.texto} />
@@ -90,14 +107,24 @@ const rotaAtual = usePathname();
               component={Link}
               href={item.rota}
               selected={rotaAtual === item.rota}
+                sx={{
+                                margin: '4px 8px',
+                                borderRadius: '8px',
+                                '&.Mui-selected': {
+                                  backgroundColor: '#ab47bc',
+                                  color: 'white',
+                                  '&:hover': { backgroundColor: '#9a3faf' },
+                                },
+                                '&:hover': { backgroundColor: 'rgba(255, 255, 255, 0.08)' },
+                              }}
             >
-              <ListItemIcon>{item.icone}</ListItemIcon>
+              <ListItemIcon sx={{ color: 'inherit' }}>{item.icone}</ListItemIcon>
               <ListItemText primary={item.texto} />
             </ListItemButton>
           ))}
         </List>
 
-        <Divider />
+         <Divider sx={{ bgcolor: 'grey.800' }} />
 
         <Box sx={{ p: 2, 
             display: 'flex', alignItems: 'center' }}>
