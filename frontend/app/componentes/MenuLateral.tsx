@@ -3,6 +3,29 @@
 import React from 'react';
 import Drawer from '@mui/material/Drawer';
 import Box from '@mui/material/Box';
+import AssessmentIcon from '@mui/icons-material/Assessment';
+import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
+import InsertChartIcon from '@mui/icons-material/InsertChart';
+import StarIcon from '@mui/icons-material/Star';
+import PersonIcon from '@mui/icons-material/Person';
+import SettingsIcon from '@mui/icons-material/Settings';
+import HelpIcon from '@mui/icons-material/Help';
+import ExitToAppIcon from '@mui/icons-material/ExitToApp';
+
+const LARGURA_MENU_EXPANDIDO = 240;
+const LARGURA_MENU_RECOLHIDO = 80;
+const itensPrincipaisDoMenu = [
+  { texto: 'Visão Geral', icone: <AssessmentIcon />, rota: '/visao-geral' },
+  { texto: 'Lançamentos', icone: <AddCircleOutlineIcon />, rota: '/lancamentos' },
+  { texto: 'Relatórios', icone: <InsertChartIcon />, rota: '/relatorios' },
+  { texto: 'Metas Financeiras', icone: <StarIcon />, rota: '/metas' },
+  { texto: 'Perfil', icone: <PersonIcon />, rota: '/perfil' },
+];
+const itensSecundariosDoMenu = [
+  { texto: 'Configurações', icone: <SettingsIcon />, rota: '/configuracoes' },
+  { texto: 'Ajuda / Suporte', icone: <HelpIcon />, rota: '/ajuda' },
+  { texto: 'Sair', icone: <ExitToAppIcon />, rota: '/login' },
+];
 
 interface MenuLateralProps {
   estaExpandido: boolean;
