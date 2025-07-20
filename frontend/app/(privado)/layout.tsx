@@ -1,16 +1,22 @@
 'use client';
 
-import React, { ReactNode } from 'react';
+import React, { useState, ReactNode } from 'react';
 import { Box } from '@mui/material';
 import MenuLateral from '../componentes/MenuLateral';
 
-export default function LayoutDoDashboard({ children }: { children: ReactNode }) {
+const LARGURA_MENU_EXPANDIDO = 280;
+const LARGURA_MENU_RECOLHIDO = 80;
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+    const [estaExpandido, setEstaExpandido] = useState(false);
+    const handleMouseEnter = () => setEstaExpandido(true);
+    const handleMouseLeave = () => setEstaExpandido(false);
   return (
     <Box sx={{ display: 'flex', height: '100vh' }}>
       <MenuLateral
-        estaExpandido={false}
-        onMouseEnter={() => {}}
-        onMouseLeave={() => {}}
+        estaExpandido={estaExpandido}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
       />
 
       <Box component="main" sx={{ flexGrow: 1, p: 3 }}>
