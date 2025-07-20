@@ -7,7 +7,7 @@ import MenuLateral from '../componentes/MenuLateral';
 const LARGURA_MENU_EXPANDIDO = 280;
 const LARGURA_MENU_RECOLHIDO = 80;
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default function RootLayout({ children }) {
     const [estaExpandido, setEstaExpandido] = useState(false);
     const handleMouseEnter = () => setEstaExpandido(true);
     const handleMouseLeave = () => setEstaExpandido(false);

@@ -41,19 +41,14 @@ const itensSecundariosDoMenu = [
     { id: 8, texto: 'Sair', icone: <ExitToAppIcon />, rota: '/login' },
 ];
 
-interface MenuLateralProps {
-    estaExpandido: boolean;
-    onMouseEnter: () => void;
-    onMouseLeave: () => void;
-}
-
-export default function MenuLateral({
+export default function MenuLateral ({
     estaExpandido,
     onMouseEnter,
     onMouseLeave,
-}: MenuLateralProps) {
+}) {
     const rotaAtual = usePathname();
     const larguraAtual = estaExpandido ? LARGURA_MENU_EXPANDIDO : LARGURA_MENU_RECOLHIDO;
+}
 
     const estiloBotao = {
         margin: '4px 8px',
