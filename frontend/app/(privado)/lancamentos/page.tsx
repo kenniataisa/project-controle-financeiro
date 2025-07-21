@@ -1,5 +1,5 @@
 "use client";
-
+// professora, ao decorrer do código deixei alguns comentários para a boa compreensão, devido que essa tela me deu mais trabalho do que as outras, então espero que ajude a entender o que foi feito.
 import React, { useState } from 'react';
 import { Box, Typography, IconButton, Fab, Card, CardContent } from '@mui/material';
 import { Search as SearchIcon, FilterList as FilterListIcon, Add as AddIcon } from '@mui/icons-material';
