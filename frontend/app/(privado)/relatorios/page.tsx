@@ -5,7 +5,7 @@ import {
   Box,
   Button,
   Typography,
-  Grid,
+  GridLegacy as Grid,
   Paper,
   MenuItem,
   LinearProgress,
