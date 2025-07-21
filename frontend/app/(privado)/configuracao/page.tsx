@@ -218,5 +218,11 @@ export default function Configurações() {
           </Stack>
         </Box>
       </Stack>
-     
+      <Box mt={4} textAlign="center">
+        <Button variant="contained" sx={{ bgcolor: "#9400D3" }}>
+          SALVAR ALTERAÇÕES
+        </Button>
+      </Box>
+    </Box>
+  );
 }
