@@ -44,4 +44,13 @@ export default function Configurações() {
     const { name, checked } = event.target;
     setForm((prev) => ({ ...prev, [name]: checked }));
   };
-}
+
+  return (
+    <Box sx={{ p: 4, maxWidth: "900px", mx: "auto" }}>
+      {/* Títulos do Componente */}
+      <Typography variant="h4" component="h1" gutterBottom> {/* Adicionado variant e component para melhor semântica HTML */}
+        Configurações
+      </Typography>
+      <Typography variant="subtitle1" color="text.secondary" mb={4}> {/* Adicionado variant para consistência */}
+        Gerencie suas preferências e configurações da conta
+      </Typography></>
