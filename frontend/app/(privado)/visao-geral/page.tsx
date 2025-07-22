@@ -7,6 +7,11 @@ import {
     Card,
     CardContent,
     LinearProgress,
+    Table,
+    TableBody,
+    TableCell,
+    TableHead, 
+    TableRow
 } from '@mui/material';
 
 export default function VisaoGeralPage() {
@@ -71,6 +76,39 @@ export default function VisaoGeralPage() {
                 <Paper sx={{ p: 2 }}><Typography>Últimas Transações Aqui</Typography></Paper>
             </Grid>
 
+            <Grid item xs={12} md={8}>
+                <Card sx={{ p: 2, mb: 3 }}>
+                </Card>
+                <Card sx={{ p: 2 }}>
+                    <Typography variant="h6" fontWeight="bold" sx={{ mb: 2 }}>Últimas Transações</Typography>
+                    <Table>
+                        <TableHead>
+                            <TableRow>
+                                <TableCell>Data</TableCell>
+                                <TableCell>Descrição</TableCell>
+                                <TableCell align="right">Valor</TableCell>
+                            </TableRow>
+                        </TableHead>
+                        <TableBody>
+                            <TableRow>
+                                <TableCell>28/05/2025</TableCell>
+                                <TableCell>Supermercado</TableCell>
+                                <TableCell align="right" sx={{ color: 'error.main' }}>- R$ 254,00</TableCell>
+                            </TableRow>
+                            <TableRow>
+                                <TableCell>28/05/2025</TableCell>
+                                <TableCell>Salário</TableCell>
+                                <TableCell align="right" sx={{ color: 'success.main' }}>+ R$ 3.500,00</TableCell>
+                            </TableRow>
+                            <TableRow>
+                                <TableCell>28/05/2025</TableCell>
+                                <TableCell>Uber</TableCell>
+                                <TableCell align="right" sx={{ color: 'error.main' }}>- R$ 25,00</TableCell>
+                            </TableRow>
+                        </TableBody>
+                    </Table>
+                </Card>
+            </Grid>
 
             <Grid item xs={12} md={4}>
                 <Paper sx={{ p: 2 }}><Typography>Evolução Mensal Aqui</Typography></Paper>
