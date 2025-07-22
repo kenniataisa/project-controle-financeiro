@@ -1,11 +1,13 @@
 import React from 'react';
-import { Box, 
-        GridLegacy as Grid, 
-        Typography, 
-        Paper, 
-        Card, 
-        CardContent 
-    } from '@mui/material';
+import {
+    Box,
+    GridLegacy as Grid,
+    Typography,
+    Paper,
+    Card,
+    CardContent,
+    LinearProgress,
+} from '@mui/material';
 
 export default function VisaoGeralPage() {
     return (<Box sx={{ p: 4, backgroundColor: '#f4f6f8', minHeight: '100vh' }}>
@@ -45,7 +47,27 @@ export default function VisaoGeralPage() {
 
 
             <Grid item xs={12} md={8}>
-                <Paper sx={{ p: 2, mb: 3 }}><Typography>Top 5 Despesas Aqui</Typography></Paper>
+                <Card sx={{ p: 2, mb: 3 }}>
+                    <Typography variant="h6" fontWeight="bold" sx={{ mb: 2 }}>Top 5 Despesas</Typography>
+                    <Box>
+                        <Box sx={{ mb: 2 }}>
+                            <Typography variant="body2">Transporte (28%)</Typography>
+                            <LinearProgress variant="determinate" value={28} />
+                        </Box>
+                        <Box sx={{ mb: 2 }}>
+                            <Typography variant="body2">Lazer (20%)</Typography>
+                            <LinearProgress variant="determinate" value={20} color="secondary" />
+                        </Box>
+                        <Box sx={{ mb: 2 }}>
+                            <Typography variant="body2">Saúde (15%)</Typography>
+                            <LinearProgress variant="determinate" value={15} color="success" />
+                        </Box>
+                        <Box>
+                            <Typography variant="body2">Outros (5%)</Typography>
+                            <LinearProgress variant="determinate" value={5} color="warning" />
+                        </Box>
+                    </Box>
+                </Card>
                 <Paper sx={{ p: 2 }}><Typography>Últimas Transações Aqui</Typography></Paper>
             </Grid>
 
