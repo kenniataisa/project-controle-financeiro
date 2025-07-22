@@ -31,7 +31,7 @@ export default function LoginPageRefatorada() {
     <Grid container sx={{ minHeight: '100vh' }}>
 
       {/* Painel Esquerdo (Apresentação) */}
-      <Grid 
+      <Grid
         item 
         xs={12}
         md={5}
@@ -53,7 +53,6 @@ export default function LoginPageRefatorada() {
         </Typography>
       </Grid>
 
-     
       <Grid 
         item 
         xs={12}
@@ -102,7 +101,7 @@ export default function LoginPageRefatorada() {
                   <Checkbox name="lembrar" />
                   <Typography variant="body2">Lembrar dos meus dados.</Typography>
                 </Box>
-                <Link href="#" variant="body2" sx={{ color: primaryColor, fontWeight: 'medium' }}>
+                <Link href="#" variant="body2" sx={{ color: primaryColor, fontWeight: 500 }}>
                   Esqueceu a senha?
                 </Link>
               </Box>
@@ -149,4 +148,4 @@ export default function LoginPageRefatorada() {
 
     </Grid>
   );
-}
+} 
