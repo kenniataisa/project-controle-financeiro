@@ -16,6 +16,7 @@ import {
 import { Visibility, VisibilityOff } from '@mui/icons-material';
 import GoogleIcon from '@mui/icons-material/Google';
 
+const clientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
 const primaryColor = '#8E15EA'; 
 const logoAccentColor = '#A978FE'; 
 const darkPanelBg = '#1F1F1F'; 
@@ -30,7 +31,7 @@ export default function LoginPageRefatorada() {
   return (
     <Grid container sx={{ minHeight: '100vh' }}>
 
-      {/* Painel Esquerdo (Apresentação) */}
+     
       <Grid
         item 
         xs={12}
