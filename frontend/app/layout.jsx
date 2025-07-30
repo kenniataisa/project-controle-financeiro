@@ -1,5 +1,4 @@
-import React from 'react';
-import PropTypes from 'prop-types';
+import React, { ReactNode } from 'react';
 
 export default function RootLayout({ children }) {
   return (
@@ -9,6 +8,3 @@ export default function RootLayout({ children }) {
   );
 }
 
-RootLayout.propTypes = {
-  children: PropTypes.node.isRequired,
-};

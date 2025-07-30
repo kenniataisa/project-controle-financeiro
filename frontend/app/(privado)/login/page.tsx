@@ -11,17 +11,17 @@ import {
   Link,
   IconButton,
   InputAdornment,
-  Grid
+  Grid,
 } from '@mui/material';
 import { Visibility, VisibilityOff } from '@mui/icons-material';
 import GoogleIcon from '@mui/icons-material/Google';
 
 const clientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
-const primaryColor = '#8E15EA'; 
-const logoAccentColor = '#A978FE'; 
-const darkPanelBg = '#1F1F1F'; 
+const primaryColor = '#8E15EA';
+const logoAccentColor = '#A978FE';
+const darkPanelBg = '#1F1F1F';
 
-export default function LoginPageRefatorada() {
+export default function Login() {
   const [senhaVisivel, setSenhaVisivel] = React.useState(false);
 
   const alternarVisibilidadeSenha = () => {
@@ -30,39 +30,37 @@ export default function LoginPageRefatorada() {
 
   return (
     <Grid container sx={{ minHeight: '100vh' }}>
-
-     
+      {/* Painel Esquerdo */}
       <Grid
-        item 
+        item
         xs={12}
         md={5}
-        sx={{ 
-          backgroundColor: darkPanelBg, 
+        sx={{
+          backgroundColor: darkPanelBg,
           color: 'white',
-          display: { xs: 'none', md: 'flex' }, 
+          display: { xs: 'none', md: 'flex' },
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-          p: 4
+          p: 4,
         }}
       >
         <Typography variant="h3" fontWeight="bold">
           Organiza<span style={{ color: logoAccentColor }}>+</span>
         </Typography>
-        <Typography>
-          Sua vida financeira organizada
-        </Typography>
+        <Typography>Sua vida financeira organizada</Typography>
       </Grid>
 
-      <Grid 
-        item 
+      {/* Painel Direito */}
+      <Grid
+        item
         xs={12}
         md={7}
         sx={{
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          p: 4
+          p: 4,
         }}
       >
         <Container maxWidth="xs">
@@ -71,7 +69,10 @@ export default function LoginPageRefatorada() {
               ENTRAR
             </Typography>
 
-            <Box component="form" sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
+            <Box
+              component="form"
+              sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}
+            >
               <TextField
                 fullWidth
                 label="E-mail"
@@ -89,20 +90,30 @@ export default function LoginPageRefatorada() {
                 InputProps={{
                   endAdornment: (
                     <InputAdornment position="end">
-                      <IconButton onClick={alternarVisibilidadeSenha} edge="end">
+                      <IconButton onClick={alternarVisibilidadeSenha}>
                         {senhaVisivel ? <VisibilityOff /> : <Visibility />}
                       </IconButton>
                     </InputAdornment>
-                  )
+                  ),
                 }}
               />
-              
-              <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+
+              <Box
+                sx={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                }}
+              >
                 <Box sx={{ display: 'flex', alignItems: 'center' }}>
                   <Checkbox name="lembrar" />
                   <Typography variant="body2">Lembrar dos meus dados.</Typography>
                 </Box>
-                <Link href="#" variant="body2" sx={{ color: primaryColor, fontWeight: 500 }}>
+                <Link
+                  href="#"
+                  variant="body2"
+                  sx={{ color: primaryColor, fontWeight: 500 }}
+                >
                   Esqueceu a senha?
                 </Link>
               </Box>
@@ -117,8 +128,8 @@ export default function LoginPageRefatorada() {
                   backgroundColor: primaryColor,
                   fontWeight: 'bold',
                   '&:hover': {
-                    backgroundColor: '#8013D1' 
-                  }
+                    backgroundColor: '#8013D1',
+                  },
                 }}
               >
                 ENTRAR
@@ -133,20 +144,25 @@ export default function LoginPageRefatorada() {
             </Typography>
 
             <Box sx={{ mt: 2, textAlign: 'center' }}>
-              <Typography variant="body2" color="text.secondary">Entrar com:</Typography>
+              <Typography variant="body2" color="text.secondary">
+                Entrar com:
+              </Typography>
               <Button
                 variant="outlined"
                 startIcon={<GoogleIcon />}
-                sx={{ mt: 1, textTransform: 'none', color: 'text.primary', borderColor: 'grey.400' }}
+                sx={{
+                  mt: 1,
+                  textTransform: 'none',
+                  color: 'text.primary',
+                  borderColor: 'grey.400',
+                }}
               >
                 Google
               </Button>
             </Box>
-
           </Box>
         </Container>
       </Grid>
-
     </Grid>
   );
-} 
+}
