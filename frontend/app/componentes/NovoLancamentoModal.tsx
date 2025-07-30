@@ -14,13 +14,15 @@ import {
   MenuItem,
   
 } from '@mui/material';
+import { type Lancamento } from '../(privado)/lancamentos/page';
 
 interface Props {
   open: boolean;
   onClose: () => void;
+  onSalvar: (novoLancamento: Omit<Lancamento, 'id'>) => void;
 }
 
-export default function NovoLancamentoModal({ open, onClose }: Props) {
+export default function NovoLancamentoModal({ open, onClose, onSalvar }: Props) {
 
   const [valor, setValor] = useState('');
   const [descricao, setDescricao] = useState('');
@@ -29,16 +31,20 @@ export default function NovoLancamentoModal({ open, onClose }: Props) {
   const [data, setData] = useState('');
 
   const handleSalvar = () => {
-
-    console.log({
-      valor,
-      descricao,
-      tipo,
-      categoria,
-      data,
-    });
-    onClose(); 
+  // aqui, cria o objeto com os dados que o usuário preencheu
+  const novoLancamento = {
+    valor: parseFloat(valor) || 0, // Converte o texto para número
+    descricao: descricao,
+    tipo: tipo as 'receita' | 'despesa', // Afirma o tipo
+    categoria: categoria,
+    data: data,
   };
+
+  
+  onSalvar(novoLancamento);
+
+  onClose();
+};
 
 
   return (

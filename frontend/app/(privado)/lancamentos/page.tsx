@@ -5,11 +5,10 @@ import { Box, Typography, IconButton, Fab, Card, CardContent } from '@mui/materi
 import { Search as SearchIcon, FilterList as FilterListIcon, Add as AddIcon } from '@mui/icons-material';
 
 // aqui importei os componentes filtros e novo lançamento
-import NovoLancamentoModal from '../componentes/NovoLancamentoModal';
-import FiltrosModal from '../componentes/FiltrosModal';
+import NovoLancamentoModal from '../../componentes/NovoLancamentoModal';
+import FiltrosModal from '../../componentes/FiltrosModal';
 
-
-interface Lancamento { id: number; descricao: string; categoria: string; data: string; valor: number; tipo: 'receita' | 'despesa'; }
+export interface Lancamento { id: number; descricao: string; categoria: string; data: string; valor: number; tipo: 'receita' | 'despesa'; }
 const lancamentosIniciais: Lancamento[] = [ /* dados do usuário */ ];
 
 
