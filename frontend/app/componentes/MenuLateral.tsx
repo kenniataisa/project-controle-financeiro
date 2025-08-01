@@ -32,11 +32,11 @@ const itensPrincipaisDoMenu = [
     { id: 2, texto: 'Lançamentos', icone: <AddCircleOutlineIcon />, rota: '/lancamentos' },
     { id: 3, texto: 'Relatórios', icone: <InsertChartIcon />, rota: '/relatorios' },
     { id: 4, texto: 'Metas Financeiras', icone: <StarIcon />, rota: '/metas' },
-    { id: 5, texto: 'Perfil', icone: <PersonIcon />, rota: '/perfil' },
+    // { id: 5, texto: 'Perfil', icone: <PersonIcon />, rota: '/perfil' },
 ];
 
 const itensSecundariosDoMenu = [
-    { id: 6, texto: 'Configurações', icone: <SettingsIcon />, rota: '/configuracoes' },
+    { id: 6, texto: 'Configurações', icone: <SettingsIcon />, rota: '/configuracao' },
     { id: 7, texto: 'Ajuda / Suporte', icone: <HelpIcon />, rota: '/ajuda' },
     { id: 8, texto: 'Sair', icone: <ExitToAppIcon />, rota: '/login' },
 ];
